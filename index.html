@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English ↔ Tiv Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>English ↔ Tiv Translator</h1>
+            <p>Translate between English and Tiv language seamlessly</p>
+        </div>
+
+        <div class="translator-wrapper">
+            <!-- Source Language Box -->
+            <div class="translation-box">
+                <div class="language-selector">
+                    <label for="source-lang">From:</label>
+                    <select id="source-lang">
+                        <option value="en">English</option>
+                        <option value="tiv">Tiv</option>
+                    </select>
+                </div>
+
+                <div class="text-area-wrapper">
+                    <textarea 
+                        id="source-text" 
+                        placeholder="Enter text to translate..."
+                        maxlength="5000"
+                    ></textarea>
+                    <span class="char-count">
+                        <span id="char-count">0</span> / 5000
+                    </span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="translate-btn">
+                        <span>Translate</span>
+                    </button>
+                    <button class="btn btn-secondary" id="clear-btn">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Swap Button -->
+            <button class="swap-button" id="swap-btn" title="Swap languages">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/>
+                </svg>
+            </button>
+
+            <!-- Target Language Box -->
+            <div class="translation-box">
+                <div class="language-selector">
+                    <label for="target-lang">To:</label>
+                    <select id="target-lang">
+                        <option value="tiv">Tiv</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <div class="text-area-wrapper">
+                    <textarea 
+                        id="target-text" 
+                        class="output-box"
+                        placeholder="Translation will appear here..."
+                        readonly
+                    ></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="copy-btn" disabled>
+                        <span>Copy Translation</span>
+                    </button>
+                    <button class="btn btn-secondary" id="speak-btn" disabled>
+                        Speak
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Translating...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="error-message">
+            <strong>Error:</strong> <span id="error-text"></span>
+        </div>
+    </div>
+
+</body>
+</html>
